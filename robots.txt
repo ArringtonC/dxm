@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arringtonc.github.io/dxm/sitemap.xml
