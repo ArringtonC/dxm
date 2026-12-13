@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- DRAFT. The website is the GitHub repo ArringtonC/dxm (https://dxmboard.com/). No local copy was found.
+     To publish: copy this file to the repo root as whats-new.html, add it to sitemap.xml, and publish the drafted index.html and support.html with it (they carry the nav link). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's new — D×M</title>
+<link rel="icon" type="image/png" href="icon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://dxmboard.com/whats-new.html">
+<meta name="description" content="What changed in each version of D×M for Mac, iPhone and iPad.">
+<meta name="theme-color" content="#14140F">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ground:#14140F; --raised:#1C1C16; --sunk:#0E0E0A;
+    --ink:#F2ECDD; --dim:#9C968B; --faint:#6B665C;
+    --rule:rgba(242,236,221,.12); --rule-firm:rgba(242,236,221,.24);
+    --gold:#EEC471; --gold-ink:#221F1A;
+    --display:'Fraunces',Georgia,'Times New Roman',serif;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  :root[data-theme="light"]{
+    --ground:#F8F5ED; --raised:#FFFFFF; --sunk:#EFEBE1;
+    --ink:#1A1914; --dim:#5C574E; --faint:#8A8477;
+    --rule:rgba(26,25,20,.13); --rule-firm:rgba(26,25,20,.26);
+    --gold:#8F6412; --gold-ink:#FFFDF6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--ground);color:var(--ink);
+       font-family:var(--sans);font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .w{max-width:1120px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  ::selection{background:var(--gold);color:var(--gold-ink)}
+
+  /* nav */
+  nav{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20;
+      background:color-mix(in srgb,var(--ground) 92%,transparent);backdrop-filter:blur(12px)}
+  nav .w{display:flex;align-items:center;gap:26px;height:62px}
+  .mark{font-family:var(--display);font-size:22px;letter-spacing:.01em;text-decoration:none;font-weight:400}
+  .mark i{color:var(--gold);font-style:normal}
+  nav .links{display:flex;gap:22px;margin-left:auto;font-size:14.5px}
+  nav .links a{color:var(--dim);text-decoration:none}
+  nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+  @media(max-width:700px){nav .links{display:none}}
+  .cta{background:var(--gold);color:var(--gold-ink);text-decoration:none;
+       font-weight:600;font-size:14px;padding:9px 17px;border-radius:999px;white-space:nowrap}
+  nav .cta{margin-left:auto}
+  @media(min-width:701px){nav .cta{margin-left:0}}
+  a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+    /* sections */
+  section{padding:74px 0;border-top:1px solid var(--rule)}
+  .eyebrow{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+           color:var(--faint);font-weight:600;margin:0 0 14px}
+  h2{font-family:var(--display);font-weight:300;font-size:clamp(28px,3.6vw,40px);
+     line-height:1.12;letter-spacing:-.018em;margin:0 0 16px;text-wrap:balance}
+  .sub{color:var(--dim);max-width:60ch;margin:0 0 40px;font-size:17px}
+
+    footer{border-top:1px solid var(--rule);padding:44px 0 60px;color:var(--faint);font-size:14px}
+
+  /* releases: same row shape as the "never" list on the home page */
+  .rels{display:flex;flex-direction:column}
+  .rel{display:grid;grid-template-columns:minmax(0,22ch) 1fr;gap:26px;
+       padding:24px 0;border-top:1px solid var(--rule);align-items:baseline}
+  .rel:last-child{border-bottom:1px solid var(--rule)}
+  @media(max-width:700px){.rel{grid-template-columns:1fr;gap:8px}}
+  .rel .head b{font-family:var(--display);font-weight:400;font-size:26px;display:block;line-height:1.15}
+  .rel .head span{font-size:13px;color:var(--faint)}
+  .rel ul{margin:0;padding-left:1.1em;color:var(--dim);font-size:15.5px}
+  .rel li{margin:0 0 6px}
+  .rel li::marker{color:var(--gold)}
+  nav .links a[aria-current]{color:var(--ink)}
+  .pick{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--dim);margin:22px 0 0}
+  .pick select{font:600 15px var(--sans);color:var(--ink);background:var(--raised);border:1px solid var(--rule-firm);border-radius:999px;padding:8px 34px 8px 16px;
+    appearance:none;-webkit-appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .pick select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .js .list[hidden]{display:none}
+  .plat{font-family:var(--display);font-weight:400;font-size:28px;margin:56px 0 4px;scroll-margin-top:80px}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="mark" href="index.html">D<i>×</i>M</a>
+  <div class="links">
+    <a href="index.html#how">How it works</a>
+    <a href="index.html#inside">What's inside</a>
+    <a href="index.html#never">What it never does</a>
+    <a href="index.html#price">Price</a>
+    <a href="whats-new.html" aria-current="page">What's new</a>
+  </div>
+  <a class="cta" href="index.html#price">Get D×M</a>
+</div></nav>
+
+<section style="border-top:0"><div class="w">
+  <p class="eyebrow">What's new</p>
+  <h2>What changed, version by version.</h2>
+  <p class="sub">One list for iPhone and iPad, one list for Mac. The newest is first in each.</p>
+  <p class="pick"><label for="device">Show updates for</label>
+    <select id="device">
+      <option value="iphone">iPhone &amp; iPad</option>
+      <option value="mac">Mac</option>
+    </select></p>
+
+  <div class="list" id="iphone">
+  <h3 class="plat">iPhone &amp; iPad</h3>
+  <div class="rels">
+    <article class="rel">
+      <div class="head"><!-- iPhone 1.4: build 19 installed 17 Nov; build 20 uploaded 18 Nov. Review and release date to confirm. The board web link (18-19 Nov) is NOT listed: not known to be in build 20. -->
+        <b>1.4</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Your week: one page with the bill that is due, what needs you, and what comes next. Turn on one reminder a week if you want it. It names the bill, never the amount.</li>
+        <li>Mark what you paid: one list of each bill on each due day. Check the ones you paid, then record them in one press.</li>
+        <li>Tell me a bill pays itself, and I stop asking you about it.</li>
+        <li>Can I afford it? Give me a price. I answer Yes or No, and I show you why.</li>
+        <li>Spending plan and Financial Health: I help you work out your budget, and I keep every answer you give me.</li>
+        <li>Share a page or a screenshot to D×M from another app. I read the name, the picture and the price for you.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- iPhone 1.3.1: builds 16-18 on 11 Nov. Release date to confirm. -->
+        <b>1.3.1</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Share your board as one card. It never shows a number, and it shows the person who gets it how to get D×M.</li>
+        <li>A thing on your Board can hold a note and a link, on every device.</li>
+        <li>The goal card is one list: the price, what you set aside, by when, a link and your note.</li>
+        <li>Delete a thing, or a whole board, with one question.</li>
+        <li>My wall holds what is on no board. A thing you make inside a board stays there.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- iPhone 1.3 (15): uploaded 8 Nov. Release date to confirm. -->
+        <b>1.3</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Bills, together: your month in the order bills go out, a year view, and the people you live with beside you. Each bill says whose it is.</li>
+        <li>Your Ladder has milestones. They are your own figures, and you say when you reach them.</li>
+        <li>Notices live in the Inbox: this week's bills, your Ladder, a statement with a new figure.</li>
+        <li>The iPad fills its whole screen.</li>
+        <li>A quieter start for a new board. Have a code? Enter it under Your membership.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- iPhone 1.2 (14): archived 1 Nov. Release date to confirm. No evidence of an iPhone 1.1. -->
+        <b>1.2</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Add an account or a debt: tell me what it is, then a name and one amount.</li>
+        <li>Snapshots: the money you can reach, what you own and your net worth, one row a month.</li>
+        <li>Things you own sit in one row.</li>
+        <li>Your report and today's tasks sit on Today.</li>
+        <li>Rename a board, and share it from inside. The goal card shows what you saved so far.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- iPhone 1.0: builds 6-11 uploaded 20 Sept to 24 Oct (build 6 rejected 8 Oct). Month of release to confirm; October is a guess from the build dates. -->
+        <b>1.0</b>
+        <span>October 2026</span>
+      </div>
+      <ul>
+        <li>D×M comes to iPhone and iPad: your Board, Today, your report and Leo.</li>
+        <li>The same numbers as your Mac, through your own iCloud.</li>
+        <li>Share your D×M with the person you live with, on their iPhone.</li>
+        <li>One membership opens every device.</li>
+      </ul>
+    </article>
+  </div>
+
+  </div>
+
+  <div class="list" id="mac">
+  <h3 class="plat">Mac</h3>
+  <div class="rels">
+    <article class="rel">
+      <div class="head"><!-- Mac 2.3.1: builds 39-41 on 11 Nov. Release date to confirm. -->
+        <b>2.3.1</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Share My wall as one picture. It never shows a number.</li>
+        <li>A thing on your Board can hold a note and a link. They reach your iPhone too.</li>
+        <li>The goal card says how far you are, counted from what you set aside.</li>
+        <li>Delete a thing, or a whole board, with one question.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- Mac 2.3.0 (38): bumped 8-9 Nov. Release date to confirm. -->
+        <b>2.3.0</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Bills, together: your month in the order bills go out, a year view, and the people you live with beside you. Each bill says whose it is.</li>
+        <li>When your statement shows a new amount for a bill, I tell you.</li>
+        <li>Your Ladder has milestones. They are your own figures, and you say when you reach them.</li>
+        <li>Notices live in the Inbox: this week's bills, your Ladder, a statement with a new figure.</li>
+        <li>Set up your statements once. Then I walk you through your monthly report.</li>
+        <li>A quieter start for a new board. Have a code? Enter it under Your membership.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- Mac 2.2.0 (37): archived 1 Nov. Release date to confirm. Mac 2.1.2 (builds 30-31, late Oct) may have carried pictures and Debt first; not confirmed as released, so not listed. Projects (also in 2.2.0 builds) left out: not confirmed as live for users. -->
+        <b>2.2.0</b>
+        <span>November 2026</span>
+      </div>
+      <ul>
+        <li>Your Board holds pictures, not only goals. Make one a goal when you are ready.</li>
+        <li>A board is a folder. You choose what shows on your wall.</li>
+        <li>Debt: see where you stand and what is due next. Drop in a card statement, and I tell you what to pay to avoid interest.</li>
+        <li>Pick a pace for a goal, or none. Only what you record counts as saved.</li>
+        <li>Snapshots: the money you can reach, what you own and your net worth, month by month.</li>
+        <li>Your report sits on Today. Add an account or a debt in one short step.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- Mac 2.1.0 (26): uploaded 20 Sept. Release date to confirm. -->
+        <b>2.1.0</b>
+        <span>September 2026</span>
+      </div>
+      <ul>
+        <li>Fill in many at once: every bill without a day, every debt without a minimum, on one page.</li>
+        <li>Put a rate on an account, and I tell you what that money earns in a year.</li>
+        <li>Your report ends with what I could not work out, and opens the place that fixes it.</li>
+        <li>A month can be finished. When nothing is waiting, I say so.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- Mac 2.0 (22): 12 Sept. Release date to confirm; whether it went to the public store is not confirmed. -->
+        <b>2.0</b>
+        <span>September 2026</span>
+      </div>
+      <ul>
+        <li>Tell me four things once: what comes in, what goes out, what you have, what you owe. Every screen knows.</li>
+        <li>Plan each paycheck, one choice at a time, and put what is left toward your Board.</li>
+        <li>The Inbox tells you when your pay is here and when the month is waiting.</li>
+        <li>Your pictures at their own shapes. Drag to reorder.</li>
+        <li>A new look, and Leo the lion to walk you in.</li>
+      </ul>
+    </article>
+
+    <article class="rel">
+      <div class="head"><!-- Mac 1.0: TestFlight 1 Sept; submitted as build 20 on 8 Sept. Public release date to confirm. -->
+        <b>1.0</b>
+        <span>September 2026</span>
+      </div>
+      <ul>
+        <li>The first release. Put what you want on your Board, give me your numbers, and check in once a month.</li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="row">
+    <span>© 2026 D×M</span>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+    <a href="support.html">Support</a>
+  </div>
+  <p class="who">D×M — Desire × Means. Made by one person, for people who know what they want and would like to find out whether this month can carry any of it. Questions go straight to my inbox; I answer them myself.</p>
+</div></footer>
+
+<script>
+// One list at a time. Without script both lists show. #mac in the link opens the Mac list.
+(function(){
+  document.documentElement.classList.add('js');
+  var pick = document.getElementById('device');
+  function show(v){
+    ['iphone','mac'].forEach(function(id){ document.getElementById(id).hidden = id !== v; });
+    pick.value = v;
+  }
+  pick.addEventListener('change', function(){ show(pick.value); history.replaceState(null, '', '#' + pick.value); });
+  show(location.hash === '#mac' ? 'mac' : 'iphone');
+  // The #mac link picks the list; keep the dropdown in view instead of jumping past it.
+  if (location.hash) window.addEventListener('load', function(){ window.scrollTo(0, 0); });
+})();
+</script>
+</body>
+</html>
